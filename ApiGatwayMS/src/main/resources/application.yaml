@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gatway-ms
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: product-ms
+              uri: lb://product-ms
+              predicates:
+                - Path=/api/v1/products/**,/api/v1/categories/**,/api/v1/brands/**
+            - id: customer-ms
+              uri: lb://customer-ms
+              predicates:
+                - Path=/api/v1/customers/**
+            - id: order-ms
+              uri: lb://order-ms
+              predicates:
+                - Path=/api/v1/orders/**
+            - id: notification-ms
+              uri: lb://notification-ms
+              predicates:
+                - Path=/api/v1/emails/**
+
